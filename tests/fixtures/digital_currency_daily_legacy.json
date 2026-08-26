@@ -1,0 +1,14 @@
+{
+  "Meta Data": {
+    "1. Information": "Daily Prices and Volumes for Digital Currency",
+    "2. Digital Currency Code": "BTC",
+    "4. Market Code": "USD",
+    "6. Last Refreshed": "2026-08-26 00:00:00",
+    "7. Time Zone": "UTC"
+  },
+  "Time Series (Digital Currency Daily)": {
+    "2026-08-26": {"1a. open (CNY)": "460000.0", "1b. open (USD)": "64100.00", "2a. high (CNY)": "466000.0", "2b. high (USD)": "64900.00", "3a. low (CNY)": "455000.0", "3b. low (USD)": "63500.00", "4a. close (CNY)": "462000.0", "4b. close (USD)": "64275.30", "5. volume": "38211.4", "6. market cap (USD)": "38211.4"},
+    "2026-08-25": {"1a. open (CNY)": "452000.0", "1b. open (USD)": "63000.00", "2a. high (CNY)": "463000.0", "2b. high (USD)": "64500.00", "3a. low (CNY)": "450000.0", "3b. low (USD)": "62700.00", "4a. close (CNY)": "460000.0", "4b. close (USD)": "64100.00", "5. volume": "41022.9", "6. market cap (USD)": "41022.9"},
+    "2026-08-24": {"1a. open (CNY)": "448000.0", "1b. open (USD)": "62400.00", "2a. high (CNY)": "455000.0", "2b. high (USD)": "63400.00", "3a. low (CNY)": "444000.0", "3b. low (USD)": "61900.00", "4a. close (CNY)": "452000.0", "4b. close (USD)": "63000.00", "5. volume": "33901.2", "6. market cap (USD)": "33901.2"}
+  }
+}

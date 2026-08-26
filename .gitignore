@@ -1,0 +1,30 @@
+# Secrets -- never commit
+.env
+.env.*
+!.env.example
+*.key
+
+# Runtime state: API quota counters and cached responses
+.cache/
+.state/
+data/
+*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,11 @@
+ccxt
+pandas
+numpy
+gym
+stable-baselines3
+shimmy
+yfinance
+matplotlib
+ta
+websockets
+asyncio

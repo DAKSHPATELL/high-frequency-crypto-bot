@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quantlab — crypto strategy dashboard</title>
+<meta name="description" content="Backtest crypto trading strategies on live or sample data, with an execution-lagged, cost-aware engine.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📈</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>quantlab</h1>
+      <p>Crypto strategy backtester</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="quota" class="quota" hidden></span>
+    <button id="theme" class="icon-btn" type="button" aria-label="Toggle colour theme">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10 2.8a7.2 7.2 0 0 0 0 14.4z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="banner" class="banner" role="status" hidden></div>
+
+<main>
+  <form id="controls" class="controls" aria-label="Backtest parameters">
+    <div class="row">
+      <label class="field">
+        <span>Data source</span>
+        <select id="provider" name="provider"></select>
+      </label>
+      <label class="field field-sm">
+        <span>Symbol</span>
+        <input id="symbol" name="symbol" value="BTC" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field field-sm">
+        <span>Quote</span>
+        <input id="market" name="market" value="USD" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Interval</span>
+        <select id="interval" name="interval"></select>
+      </label>
+      <label class="field">
+        <span>Strategy</span>
+        <select id="strategy" name="strategy"></select>
+      </label>
+    </div>
+
+    <div class="row row-params">
+      <div id="params" class="params"></div>
+      <details class="costs">
+        <summary>Costs &amp; capital</summary>
+        <div class="costs-grid">
+          <label class="field field-sm"><span>Capital</span><input id="capital" type="number" value="10000" min="100" step="100"></label>
+          <label class="field field-sm"><span>Fee (bps)</span><input id="fee" type="number" value="10" min="0" max="200" step="0.5"></label>
+          <label class="field field-sm"><span>Slippage (bps)</span><input id="slippage" type="number" value="5" min="0" max="200" step="0.5"></label>
+        </div>
+      </details>
+      <button id="run" class="run" type="submit">Run backtest</button>
+    </div>
+  </form>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <section id="results" class="results" hidden>
+    <h2 class="sr-only">Results</h2>
+
+    <div class="context" id="context"></div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <figure class="card">
+      <figcaption>
+        <h3>Equity curve</h3>
+        <p>Strategy against buy &amp; hold, both starting from the same capital and net of costs.</p>
+      </figcaption>
+      <div class="legend" id="legend-equity"></div>
+      <div class="plot" id="chart-equity"></div>
+    </figure>
+
+    <div class="two-up">
+      <figure class="card">
+        <figcaption>
+          <h3>Price &amp; position</h3>
+          <p>Shaded where the strategy held a position. Fills lag signals by one bar.</p>
+        </figcaption>
+        <div class="legend" id="legend-price"></div>
+        <div class="plot plot-sm" id="chart-price"></div>
+      </figure>
+
+      <figure class="card">
+        <figcaption>
+          <h3>Drawdown</h3>
+          <p>Decline from the strategy's running peak equity.</p>
+        </figcaption>
+        <div class="plot plot-sm" id="chart-drawdown"></div>
+      </figure>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Detail</h3>
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="metrics">All metrics</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="trades">Trades</button>
+        </div>
+      </div>
+      <div id="panel-metrics" class="panel" role="tabpanel"></div>
+      <div id="panel-trades" class="panel" role="tabpanel" hidden></div>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>
+    Signals are executed with a one-bar lag and charged
+    <code>|Δposition| × (fee + slippage)</code>. Paper only — this app places no orders.
+  </p>
+  <p class="muted">Backtested results are not evidence of future returns. Not financial advice.</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

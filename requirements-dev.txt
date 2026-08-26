@@ -1,0 +1,11 @@
+-r requirements.txt
+
+# Live/high-frequency exchange feed (public market data, no exchange key)
+ccxt>=4.2
+
+# Charting for research notebooks
+matplotlib>=3.7
+
+# Tests and lint
+pytest>=7.4
+ruff>=0.4

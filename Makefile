@@ -1,4 +1,4 @@
-.PHONY: install test lint quota fetch backtest compare live clean
+.PHONY: install test lint web quota fetch backtest compare live clean
 
 install:
 	python3 -m venv .venv && .venv/bin/pip install -e ".[all]"
@@ -7,7 +7,10 @@ test:
 	.venv/bin/pytest
 
 lint:
-	.venv/bin/ruff check src tests
+	.venv/bin/ruff check src tests scripts api
+
+web:
+	.venv/bin/python scripts/dev_server.py
 
 quota:
 	.venv/bin/quantlab quota

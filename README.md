@@ -156,14 +156,19 @@ Be aware of these before trusting a result:
 ## Layout
 
 ```
+api/                   Vercel serverless functions (thin transport shims)
+public/                dashboard: index.html, app.js, styles.css
 src/quantlab/
   config.py            env-driven settings, key loading
+  web.py               HTTP adapter: routing, payload shaping, error mapping
   ratelimit.py         persistent daily/minute quota (survives restarts)
   cache.py             TTL disk cache, keyed without the API key
   providers/
     base.py            provider protocol + canonical OHLCV contract
     alphavantage.py    AV client: parsing, error translation, caching
+    kraken.py          public REST, no key, no ccxt dependency
     ccxt_feed.py       exchange public data, for live/HF polling
+    sample.py          deterministic synthetic bars for offline work
   indicators.py        SMA, EMA, RSI, MACD, ATR, Bollinger, Donchian, z-score
   strategies/
     ema_cross.py         trend following, optional vol targeting
@@ -208,7 +213,7 @@ REGISTRY["my_strategy"] = MyStrategy   # now visible to the CLI
 ## Tests
 
 ```bash
-pytest          # 127 tests, fully offline: no API key, no network
+pytest          # 209 tests, fully offline: no API key, no network
 ruff check src tests
 ```
 

@@ -1,15 +1,6 @@
-# Core (required)
+# Runtime dependencies for the package and the Vercel serverless functions.
+# Keep this minimal: Vercel installs it into every function bundle.
 pandas>=2.0
 numpy>=1.24
 requests>=2.31
 python-dotenv>=1.0
-
-# Live/high-frequency data feed (public market data, no exchange key needed)
-ccxt>=4.2
-
-# Charting for research notebooks
-matplotlib>=3.7
-
-# Tests and lint
-pytest>=7.4
-ruff>=0.4
